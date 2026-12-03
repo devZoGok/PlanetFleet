@@ -278,7 +278,9 @@ namespace battleship{
 		initLua(gameDir);
 
 		Root *root = Root::getSingleton();
-		root->start(width, height, path + "../external/vb01/", "Planet Fleet", fullscreen);
+		// Depending on which vb01 is used (the new one in develop branch has the fullscreen parameter)
+		// root->start(width, height, path + "../external/vb01/", "Planet Fleet", fullscreen);
+		root->start(width, height, path + "../external/vb01/", "Planet Fleet");
 
 		stateManager = new StateManager();
     	inputManager = new InputManager(stateManager, root->getWindow());

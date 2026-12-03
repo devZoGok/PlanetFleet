@@ -16,7 +16,13 @@ namespace battleship{
 	using namespace std;
 	using namespace gameBase;
 
-	Factory::Factory(Player *player, int id, Vector3 pos, Quaternion rot, int buildStatus, Unit::State state) : Structure(player, id, pos, rot, buildStatus, state), rallyPoint(pos + 30 * dirVec){}
+	Factory::Factory(Player *player, int id, Vector3 pos, Quaternion rot, int buildStatus, Unit::State state) : Structure(player, id, pos, rot, buildStatus, state), rallyPoint(pos + 30 * dirVec){
+		createRallyPoint();
+	}
+
+	Factory::~Factory(){
+		deleteRallyPoint();
+	}
 
 	void Factory::update(){
 		Structure::update();
@@ -46,25 +52,43 @@ namespace battleship{
 			unitQueue.push_back(buildableUnits[buId].id);
 	}
 
-	void Factory::displayRallyPoint()
+	void Factory::createRallyPoint()
 	{
 		Box *b = new Box(Vector3(5,5,5));
 		Material* rpMaterial = player->getColorMaterial();
-		rpMaterial->setTransparent(true);
+		rpMaterial->setAllTransparent(0.25, true);
 		b->setMaterial(rpMaterial);
 		vb01::Vector3 pointOffset(0,15,0);
 		Node *n = new Node(rallyPoint + pointOffset);
 		n->attachMesh(b);
-		Root::getSingleton()->getRootNode()->attachChild(n);
 		rallyNode = n;
 	}
 
-	void Factory::removeRallyPoint()
+	void Factory::deleteRallyPoint()
 	{
+		// This is safe even if the rallyNode has already been detached
 		Root::getSingleton()->getRootNode()->dettachChild(rallyNode);
+		// Cleanup to make sure deleting the mesh doesn't leave any dangling pointers for other nodes
 		Mesh *mesh = rallyNode->getMesh(0);
 		mesh->setMaterial(nullptr);
 		delete rallyNode;
+	}
+
+
+	void Factory::toggleRallyPoint()
+	{
+		// If the rally point is displayed then toggle it to false and hide its visibility
+		if(rallyPointDisplayed)
+		{
+			rallyPointDisplayed = false;
+			Root::getSingleton()->getRootNode()->dettachChild(rallyNode);
+		}
+		// If the rally point is not displayed then toggle it to true and make it visible
+		else
+		{
+			rallyPointDisplayed = true;
+			Root::getSingleton()->getRootNode()->attachChild(rallyNode);
+		}
 	}
 
 	void Factory::train(){
@@ -100,5 +124,13 @@ namespace battleship{
 				player->incVehiclesBuilt();
 			}
 		}
+	}
+
+	void Factory::select()
+	{
+		Unit::select();
+
+		toggleRallyPoint();
+		
 	}
 }
