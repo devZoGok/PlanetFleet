@@ -55,40 +55,36 @@ namespace battleship{
 	void Factory::createRallyPoint()
 	{
 		Box *b = new Box(Vector3(5,5,5));
-		Material* rpMaterial = player->getColorMaterial();
+		// Get the player's color material by value so that a new translucent can be created from it
+		Material* rpMaterial = new Material(*player->getColorMaterial());
 		rpMaterial->setAllTransparent(0.25, true);
 		b->setMaterial(rpMaterial);
 		vb01::Vector3 pointOffset(0,15,0);
-		Node *n = new Node(rallyPoint + pointOffset);
+		vb01::Vector3 pointGlbPosition = rallyPoint + pointOffset;
+		// Convert to model's position
+		Node *n = new Node(model->globalToLocalPosition(pointGlbPosition));
 		n->attachMesh(b);
 		rallyNode = n;
+		rallyNode->setVisible(false);
+		model->attachChild(rallyNode);
 	}
 
 	void Factory::deleteRallyPoint()
 	{
-		// This is safe even if the rallyNode has already been detached
-		Root::getSingleton()->getRootNode()->dettachChild(rallyNode);
-		// Cleanup to make sure deleting the mesh doesn't leave any dangling pointers for other nodes
-		Mesh *mesh = rallyNode->getMesh(0);
-		mesh->setMaterial(nullptr);
+		// If there is no rallyNode then return
+		if(!rallyNode) return;
+		model->dettachChild(rallyNode);\
 		delete rallyNode;
+		rallyNode = nullptr;
 	}
 
 
 	void Factory::toggleRallyPoint()
 	{
-		// If the rally point is displayed then toggle it to false and hide its visibility
-		if(rallyPointDisplayed)
-		{
-			rallyPointDisplayed = false;
-			Root::getSingleton()->getRootNode()->dettachChild(rallyNode);
-		}
-		// If the rally point is not displayed then toggle it to true and make it visible
-		else
-		{
-			rallyPointDisplayed = true;
-			Root::getSingleton()->getRootNode()->attachChild(rallyNode);
-		}
+		// If the factory is selected then set the rally node to visible
+		// If the factory is not selected then set the rally node to not visible
+		if(!rallyNode) return;
+		else rallyNode->setVisible(selected);
 	}
 
 	void Factory::train(){
@@ -131,6 +127,5 @@ namespace battleship{
 		Unit::select();
 
 		toggleRallyPoint();
-		
 	}
 }

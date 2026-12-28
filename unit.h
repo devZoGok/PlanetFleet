@@ -154,6 +154,7 @@ namespace battleship{
 		Condition condition = Condition::ABLE;
     protected:
 		bool alignToSurface = false;
+		bool selected = false;
         UnitType type;
         UnitClass unitClass;
         std::vector<Order> orders;

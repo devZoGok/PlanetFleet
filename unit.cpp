@@ -602,14 +602,18 @@ namespace battleship{
 		vector<Player*> selectingPlayers = getSelectingPlayers();
 		bool mainPlayerSelecting = (activeState && find(selectingPlayers.begin(), selectingPlayers.end(), mainPlayer) != selectingPlayers.end());
 
-        if(mainPlayer == player && mainPlayerSelecting && selectionSfx)
-            selectionSfx->play();
+		selected = (selected) ? false : true;
+
+        if(mainPlayer == player && mainPlayerSelecting && selectionSfx && selected) selectionSfx->play();
 
         orderLineDispTime = getTime();
 
-		for(auto i: weapons)
+		if(selected)
 		{
-			cout << "Current ammo of selected unit's weapons " <<  i->getAmmo() << endl;
+			for(auto i: weapons)
+			{
+				cout << "Current ammo of selected unit's weapons " <<  i->getAmmo() << endl;
+			}
 		}
     }
 }

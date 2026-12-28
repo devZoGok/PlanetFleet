@@ -32,8 +32,6 @@ namespace battleship{
 			vb01::s64 lastTrainTime = 0;
 			vb01::Vector3 rallyPoint;
 			vb01::Node* rallyNode = nullptr;
-			bool rallyPointDisplayed = false;
-
 			void initProperties();
 			void train();
 			void createRallyPoint();
