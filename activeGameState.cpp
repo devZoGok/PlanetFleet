@@ -164,7 +164,6 @@ namespace battleship{
 			bool alliedGameObj = (gameObjHoveredOn && !ownGameObj && gameObjHoveredOn->getPlayer()->getTeam() == mainPlayer->getTeam());
 			bool gameObjUnit = (gameObjHoveredOn && gameObjHoveredOn->getType() == GameObject::Type::UNIT);
 			bool gameObjTransport = (gameObjUnit && ((Unit*)gameObjHoveredOn)->getNumGarrisonSlots() > 0);
-			// bool gameObjBuild = (gameObjUnit && (ownGameObj || alliedGameObj) && ((Unit*)gameObjHoveredOn)->canBuild());
 			bool canGarrison = true;
 
 			// Determine if the object hovered on can garrison any of the player's selected vehicles
@@ -244,10 +243,14 @@ namespace battleship{
 				else if((ownGameObj || alliedGameObj) && (engineerSelected || freezerSelected) && gameObjUnit){
 					// Set build possible based on if the hovered unit is a structure or vehicle for engineers and only structures for freezers
 					if(engineerSelected){
-						orderPossible = dynamic_cast<Vehicle*>(gameObjHoveredOn) != nullptr || dynamic_cast<Structure*>(gameObjHoveredOn) != nullptr;
+						// This could be done to simplify
+						// orderPossible = dynamic_cast<Unit*>(gameObjHoveredOn) != nullptr;
+						
+						orderPossible = dynamic_cast<Unit*>(gameObjHoveredOn)->isVehicle() || !dynamic_cast<Unit*>(gameObjHoveredOn)->isVehicle();
 					}
 					else{
-						orderPossible = dynamic_cast<Structure*>(gameObjHoveredOn) != nullptr;
+						// orderPossible = dynamic_cast<Structure*>(gameObjHoveredOn) != nullptr;
+						orderPossible = dynamic_cast<Unit*>(gameObjHoveredOn)->isVehicle();
 					}
 					cursorState = CursorState::BUILD;
 				}

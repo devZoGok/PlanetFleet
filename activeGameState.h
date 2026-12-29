@@ -5,7 +5,6 @@
 #include "player.h"
 #include "map.h"
 #include "unit.h"
-#include "engineer.h"
 
 #include <util.h>
 #include <unordered_map>
@@ -23,6 +22,7 @@ namespace battleship{
 	class GameObject;
 	class Unit;
 	class UnitButton;
+	class Engineer;
 
     class ActiveGameState : public gameBase::AbstractAppState {
     public:

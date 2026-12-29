@@ -102,12 +102,6 @@ namespace battleship{
 		}
     }
 
-	bool Destructable::atFullHealth()
-	{
-		if(health == maxHealth) {return true;}
-		else {return false;}
-	}
-
 	void Destructable::removeBar(Node *node){
 		Root::getSingleton()->getGuiNode()->dettachChild(node);
 		delete node;

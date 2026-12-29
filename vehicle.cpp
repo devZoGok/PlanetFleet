@@ -535,10 +535,8 @@ namespace battleship{
 					lastBuildTime = getTime();
 				}
 				// If the vehicle/structure is at full health, delete the order
-				else if(targ->getDestructable()->atFullHealth() )
-				{
-					removeOrder(0);
-				}
+				else if(targ->getDestructable()->atFullHealth()) removeOrder(0);
+				
 			}
 			// If the target is a structure and its not completely built, continue building it
 			else if(!((Structure*)targ)->isComplete())
@@ -558,10 +556,8 @@ namespace battleship{
 				}
 				// Should probably be something done for if the player can't afford to build the structure
 			}
-			else
-			{
-				return;
-			}
+			else return;
+			
 
 		}
 		// If the vehicle is not close enough to the target then navigate towards it
