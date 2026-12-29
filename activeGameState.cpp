@@ -243,8 +243,8 @@ namespace battleship{
 				else if((ownGameObj || alliedGameObj) && (engineerSelected || freezerSelected) && gameObjUnit){
 					// Set build possible based on if the hovered unit is a structure or vehicle for engineers and only structures for freezers
 					if(engineerSelected){
-						// This could be done to simplify
-						// orderPossible = dynamic_cast<Unit*>(gameObjHoveredOn) != nullptr;
+						// If only structures and vehicles exist then this can be changed to 
+						// orderPossible = true;
 						
 						orderPossible = dynamic_cast<Unit*>(gameObjHoveredOn)->isVehicle() || !dynamic_cast<Unit*>(gameObjHoveredOn)->isVehicle();
 					}
